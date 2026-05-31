@@ -4,7 +4,7 @@ import cookieParser from 'cookie-parser';
 import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import DB_CONNECT from './db/index.js'; // Double check if your file is in db/index.js or just ./db.js
+import DB_CONNECT from './db/index.js'; 
 
 // Force absolute path resolution for .env
 const __filename = fileURLToPath(import.meta.url);
@@ -18,6 +18,10 @@ app.use(cors({ origin: process.env.CORS_ORIGIN || 'http://localhost:3000', crede
 app.use(express.json({ limit: "16kb" }));
 app.use(express.urlencoded({ extended: true, limit: "16kb" }));
 app.use(cookieParser());
+
+import userRouter from './routers/user.router.js'
+
+app.use("/api/v1/users", userRouter)
 
 DB_CONNECT()
     .then(() => {
